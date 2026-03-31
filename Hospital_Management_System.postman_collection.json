@@ -1,0 +1,185 @@
+{
+	"info": {
+		"name": "Hospital Management System",
+		"description": "Postman collection for all 10 REST APIs of the Hospital Management System with One-to-One mapping between Patient and MedicalHistory.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Register a New Patient (with Medical History)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Rahul Sharma\",\n    \"age\": 30,\n    \"gender\": \"Male\",\n    \"mobileNumber\": \"9876543210\",\n    \"medicalHistory\": {\n        \"bloodGroup\": \"B+\",\n        \"allergies\": \"Pollen\",\n        \"pastDiseases\": \"Typhoid\",\n        \"currentMedication\": \"Paracetamol\"\n    }\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/patients",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "patients"]
+				}
+			}
+		},
+		{
+			"name": "2. View All Patients",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/patients",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "patients"]
+				}
+			}
+		},
+		{
+			"name": "3. View Patient Details by ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/patients/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "patients", "1"]
+				}
+			}
+		},
+		{
+			"name": "4. View Medical History of a Patient",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/patients/1/medical-history",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "patients", "1", "medical-history"]
+				}
+			}
+		},
+		{
+			"name": "5. Update Patient Details",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Rahul Kumar Sharma\",\n    \"age\": 31,\n    \"mobileNumber\": \"9876543211\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/patients/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "patients", "1"]
+				}
+			}
+		},
+		{
+			"name": "6. Update Medical History",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"allergies\": \"Pollen, Dust\",\n    \"pastDiseases\": \"Typhoid, Malaria\",\n    \"currentMedication\": \"Paracetamol, Vitamin D\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/medical-histories/patient/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "medical-histories", "patient", "1"]
+				}
+			}
+		},
+		{
+			"name": "7. Delete a Patient",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/patients/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "patients", "1"]
+				}
+			}
+		},
+		{
+			"name": "8. View All Medical Histories",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/medical-histories",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "medical-histories"]
+				}
+			}
+		},
+		{
+			"name": "9. Add Medical History to Existing Patient",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"bloodGroup\": \"O+\",\n    \"allergies\": \"None\",\n    \"pastDiseases\": \"None\",\n    \"currentMedication\": \"None\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/patients/2/medical-history",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "patients", "2", "medical-history"]
+				}
+			}
+		},
+		{
+			"name": "10. Find Patients by Blood Group",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/patients/blood-group/B+",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8080",
+					"path": ["api", "patients", "blood-group", "B+"]
+				}
+			}
+		}
+	]
+}
